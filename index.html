@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f8f7ef">
+  <meta name="description" content="Projects and writing by Ali Dağ on data engineering, AI, mathematical optimisation and geospatial analysis.">
+  <title>Ali Dağ</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="preload" href="fonts/serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/serif-ext.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="terrain/agri.webp" as="image">
+  <link rel="stylesheet" href="style.css">
+  <script>try{if(localStorage.getItem('tema')==='gece')document.documentElement.dataset.tema='gece'}catch{}</script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <svg id="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="mark" viewBox="0 0 68 44">
+      <circle fill="var(--accent)" r="6.2" cx="48" cy="9"/>
+      <path fill="currentColor" stroke="none" d="M0 40 25 3l24 37h-9L25 16 9 40zm17 0 8-13 8 13zm30-21 19 21h-10L43 25z"/>
+    </symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9.1 9.1 0 1 0 10 10Z"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+    <symbol id="doc" viewBox="0 0 24 24"><path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z" /><path d="M13 2v6h6M8 12h7m-7 4h5"/></symbol>
+    <symbol id="in" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M3 1.5h18A1.5 1.5 0 0 1 22.5 3v18a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 21V3A1.5 1.5 0 0 1 3 1.5ZM5 9.5v10h3v-10zm-.25-3.1a1.75 1.75 0 1 0 3.5 0 1.75 1.75 0 1 0-3.5 0ZM10 9.5v10h3v-5.2c0-2.9 3.65-3.12 3.65 0v5.2h3.05v-6c0-5.21-5.37-5.01-6.7-2.8V9.5z"/></symbol>
+    <symbol id="medium" viewBox="0 0 26 24"><g fill="currentColor" stroke="none"><ellipse cx="7" cy="12" rx="6.8" ry="7"/><ellipse cx="18" cy="12" rx="3.5" ry="6.7"/><ellipse cx="24" cy="12" rx="1.6" ry="5.9"/></g></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="print" viewBox="0 0 24 24"><path d="M6 17H3V8h18v9h-3M6 8V2h12v6M6 14h12v8H6zM17 11h1"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M2 12h20M12 2v20"/></symbol>
+    <symbol id="link" viewBox="0 0 24 24"><path d="M9 15l6-6M8 10l-4 4a4.25 4.25 0 0 0 6 6l4-4m-4-8 4-4a4.25 4.25 0 0 1 6 6l-4 4"/></symbol>
+  </svg>
+  <a class="skip" href="#expertise">Skip to content</a>
+  <header id="home" class="hero">
+    <div class="scene">
+      <svg aria-hidden="true" class="iso" viewBox="0 0 1440 860" preserveAspectRatio="none"></svg>
+      <div class="sky">
+        <div class="stars" aria-hidden="true"></div>
+        <button class="sky-switch" type="button" aria-label="Set the sun and switch to dark mode">
+          <span class="sun" aria-hidden="true"></span>
+          <span class="moon" aria-hidden="true"></span>
+        </button>
+        <div class="flock" aria-hidden="true"></div>
+      </div>
+      <img class="layer back" src="terrain/ridge.webp" alt="">
+      <img class="layer peak" src="terrain/agri.webp" fetchpriority="high" alt="">
+      <img class="layer valley" src="terrain/valley.webp" alt="">
+      <img class="layer woods" src="terrain/wood.webp" alt="">
+      <img class="layer near" src="terrain/near.webp" alt="">
+      <div class="shade"></div>
+    </div>
+    <div class="wrap top">
+      <a class="brand" href="#home" aria-label="Ali Dağ, home"><svg><use href="#mark"/></svg></a>
+      <nav id="menu" aria-label="Main navigation">
+        <a href="#expertise">Expertise</a>
+        <a href="#toolkit">Toolkit</a>
+        <a href="#projects">Projects</a>
+        <a href="#writing">Writing</a>
+      </nav>
+      <div class="controls">
+        <button type="button" class="icon theme" aria-label="Switch to dark mode"><svg><use href="#moon"/></svg></button>
+        <button class="profile" data-view="about">About</button>
+        <button type="button" class="icon menu-button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+      </div>
+    </div>
+    <div class="wrap intro">
+      <h1>Ali Dağ<span>.</span></h1>
+      <p class="summary">I work in data engineering, AI and mathematical optimisation.</p>
+    </div>
+    <div class="wrap hero-base">
+      <a class="scroll" href="#expertise" aria-label="Go to expertise"><span class="mouse"></span></a>
+      <button class="map-key" data-view="ararat" aria-label="Explore the 3D model of Mount Ararat">
+        <span class="mono">Mount Ararat</span>
+        <svg class="compass" viewBox="-32 -32 64 64" aria-hidden="true">
+          <circle r="28" stroke-width=".85"/><circle r="25" stroke-width="3" stroke-dasharray=".75 4.16"/>
+          <g stroke="none" transform="rotate(23)"><path d="m0-21 6 21-6-2-6 2z" fill="#ff7744"/><path d="m0 21 6-21-6 2-6-2z" fill="currentColor"/></g>
+        </svg>
+      </button>
+    </div>
+  </header>
+  <main id="sections" class="wrap">
+    <section id="expertise" aria-labelledby="expertise-title">
+      <div class="section-header">
+        <h2 id="expertise-title">Expertise</h2>
+        <button class="text-action" data-view="cv"><svg aria-hidden="true"><use href="#doc"/></svg>View CV</button>
+      </div>
+      <div class="discipline">
+        <svg class="study" viewBox="0 0 100 76" aria-hidden="true">
+          <path d="m9 33 31-18 47 18-29 19Z M9 42l49 19 29-19M9 51l49 19 29-19M24 24l47 19M25 39l30-18M40 45l30-18"/>
+          <circle class="orange" cx="47.5" cy="33" r="4.5"/>
+        </svg>
+        <div>
+          <h3>Data engineering &amp; analytics</h3>
+          <p class="stack mono"><span>Python</span><span>SQL</span><span>BigQuery</span><span>Amazon Redshift</span></p>
+        </div>
+        <p class="work">I work with geospatial data to <a href="https://medium.com/analytics-vidhya/introduction-to-geocoding-folium-python-mapping-c1d2e69c7564" target="_blank" rel="noopener">map addresses</a> and <a href="https://dagali.medium.com/graph-theory-networkx-with-python-caae85110491" target="_blank" rel="noopener">analyse connections in networks</a>.</p>
+      </div>
+      <div class="discipline">
+        <svg class="study" viewBox="0 0 100 76" aria-hidden="true">
+          <path d="M12 7v57h79"/>
+          <path d="M12 64V25L51 13 76 42 66 64Z" fill="currentColor" fill-opacity=".09"/>
+          <path d="M41 7 91 37M16 7 91 52M12 20 85 63.8" stroke-dasharray="2 4" opacity=".6"/>
+          <circle class="orange" cx="51" cy="13" r="4.5"/>
+        </svg>
+        <div>
+          <h3>Mathematical optimisation</h3>
+          <p class="stack mono"><span>Objective functions</span><span>Constraints</span></p>
+        </div>
+        <p class="work">I model decisions as variables and solve for the best outcome within a set of constraints.</p>
+      </div>
+      <div class="discipline">
+        <svg class="study" viewBox="0 0 100 76" aria-hidden="true">
+          <path d="M12 14h77M12 38h77M12 62h77" stroke-dasharray="2 4" opacity=".5"/>
+          <path d="M9 48h15l8-22 9 30 11-42 9 33 7-16 6 10h16"/>
+          <circle class="orange" cx="52" cy="14" r="4.5"/>
+        </svg>
+        <div>
+          <h3>Cloud automation</h3>
+          <p class="stack mono"><span>AWS Lambda</span><span>Amazon CloudWatch</span></p>
+        </div>
+        <p class="work">I build event-driven functions with AWS Lambda and track execution times and errors in CloudWatch.</p>
+      </div>
+      <div class="discipline">
+        <svg class="study" viewBox="0 0 100 76" aria-hidden="true">
+          <path d="M15 38h12c11 0 1-22 13-22h9m-22 22c11 0 1 22 13 22h9M27 38h22m10 0h21m-21-22h4c12 0 3 22 17 22M59 60h4c12 0 3-22 17-22"/>
+          <circle cx="54" cy="16" r="5"/><circle cx="54" cy="60" r="5"/><circle cx="10" cy="38" r="5"/><circle cx="85" cy="38" r="5"/>
+          <circle class="orange" cx="54" cy="38" r="5.5"/>
+        </svg>
+        <div>
+          <h3>AI applications</h3>
+          <p class="stack mono" lang="en"><span>LLM development</span><span>Agentic workflows</span></p>
+        </div>
+        <p class="work">I build workflows where AI agents choose and use tools at each step of a task.</p>
+      </div>
+    </section>
+    <section id="toolkit" aria-labelledby="toolkit-title">
+      <div class="section-header"><h2 id="toolkit-title">Toolkit</h2></div>
+      <details class="kit" open>
+        <summary>
+          <h3>Languages &amp; libraries</h3>
+          <span class="stack mono"><span>Python</span><span>SQL</span><span>Pandas</span><span>Polars</span><span>Dask</span><span>PySpark</span><span>scikit-learn</span><span>SQLAlchemy</span><span>FastAPI</span></span>
+          <svg aria-hidden="true"><use href="#plus"/></svg>
+        </summary>
+        <ul class="work">
+          <li><b>Python, SQL</b> Data microservices for recurring analytical workflows at Getir.</li>
+          <li><b>Python</b> Automated GIS workflows at Getir, making spatial analysis 75% faster.</li>
+        </ul>
+      </details>
+      <details class="kit">
+        <summary>
+          <h3>Warehouses &amp; databases</h3>
+          <span class="stack mono"><span>BigQuery</span><span>Amazon Redshift</span><span>Amazon Athena</span><span>Databricks</span><span>PostgreSQL</span><span>DuckDB</span><span>MongoDB</span></span>
+          <svg aria-hidden="true"><use href="#plus"/></svg>
+        </summary>
+        <ul class="work">
+          <li><b>BigQuery</b> Production ELT pipelines at Trendyol, including NPS surveys across several CEE markets.</li>
+          <li><b>BigQuery</b> Custom API integrations with Google Sheets for usage analytics and cost optimisation at Trendyol.</li>
+        </ul>
+      </details>
+      <details class="kit">
+        <summary>
+          <h3>Pipelines &amp; cloud</h3>
+          <span class="stack mono"><span>dbt</span><span>Apache Airflow</span><span>Fivetran</span><span>Apache Kafka</span><span>AWS Lambda</span><span>Amazon CloudWatch</span><span>Amazon S3</span><span>Amazon EC2</span><span>Docker</span><span>Git</span></span>
+          <svg aria-hidden="true"><use href="#plus"/></svg>
+        </summary>
+        <ul class="work">
+          <li><b>dbt</b> Modular, tested and documented models at Trendyol.</li>
+          <li><b>Apache Airflow</b> Orchestration of the ELT pipelines at Trendyol.</li>
+          <li><b>AWS Lambda, CloudWatch</b> Event-driven functions, with execution times and errors tracked in CloudWatch.</li>
+        </ul>
+      </details>
+      <details class="kit">
+        <summary>
+          <h3>Business intelligence</h3>
+          <span class="stack mono"><span>Looker</span><span>LookML</span><span>Looker Studio</span><span>Tableau</span><span>Apache Superset</span></span>
+          <svg aria-hidden="true"><use href="#plus"/></svg>
+        </summary>
+        <ul class="work">
+          <li><b>Looker, LookML</b> Semantic layers and self-serve dashboards for Customer Experience and Fraud at Trendyol.</li>
+        </ul>
+      </details>
+      <details class="kit">
+        <summary>
+          <h3>AI &amp; automation</h3>
+          <span class="stack mono"><span>LLM agents</span><span>RAG</span><span>MCP</span><span>LangChain</span><span>LangGraph</span><span>Claude API</span><span>OpenAI API</span><span>Claude Code</span><span>Codex</span><span>n8n</span></span>
+          <svg aria-hidden="true"><use href="#plus"/></svg>
+        </summary>
+        <ul class="work">
+          <li><b>LLM agents</b> Domain agents that automate support operations and reduce on-call work at Trendyol.</li>
+          <li><b>LLM agents</b> Data Explorer Agents, which answer business questions with data.</li>
+          <li><b>n8n</b> Workflows that replace manual tasks between teams at Trendyol.</li>
+        </ul>
+      </details>
+      <details class="kit">
+        <summary>
+          <h3>Optimisation &amp; networks</h3>
+          <span class="stack mono"><span>Google OR-Tools</span><span>PuLP</span><span>SciPy</span><span>NetworkX</span></span>
+          <svg aria-hidden="true"><use href="#plus"/></svg>
+        </summary>
+        <ul class="work">
+          <li><b>Operations research</b> Route planning for supply chains and site selection from location data.</li>
+          <li><b>NetworkX</b> Network analysis, explained in <a href="https://dagali.medium.com/graph-theory-networkx-with-python-caae85110491" target="_blank" rel="noopener">Graph Theory &amp; NetworkX with Python</a>.</li>
+        </ul>
+      </details>
+      <details class="kit">
+        <summary>
+          <h3>Geospatial</h3>
+          <span class="stack mono"><span>QGIS</span><span>GeoPandas</span><span>PostGIS</span><span>H3</span><span>Google Earth Engine</span><span>Folium</span><span>kepler.gl</span></span>
+          <svg aria-hidden="true"><use href="#plus"/></svg>
+        </summary>
+        <ul class="work">
+          <li><b>GIS applications</b> Built and optimised at Getir, reducing tooling costs by 25%.</li>
+          <li><b>Google Earth Engine</b> A year of MODIS observations used to track seasonal vegetation in Australia.</li>
+          <li><b>Folium</b> Address mapping, explained in <a href="https://medium.com/analytics-vidhya/introduction-to-geocoding-folium-python-mapping-c1d2e69c7564" target="_blank" rel="noopener">Introduction to Geocoding</a>.</li>
+        </ul>
+      </details>
+    </section>
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="projects">
+        <button class="project" data-view="ararat">
+          <span class="art elevation"><img loading="lazy" src="terrain/relief.webp" alt="Contour lines around the summit of Mount Ararat"><i></i></span>
+          <span class="caption mono">C++ · JavaScript · Canvas</span>
+          <span class="title">Mount Ararat in 3D <svg><use href="#plus"/></svg></span>
+        </button>
+        <button class="project" data-view="australia">
+          <span class="art"><img loading="lazy" src="australia.svg" alt="Map of Australia"></span>
+          <span class="caption mono">Google Earth Engine · MODIS</span>
+          <span class="title">Seasonal vegetation in Australia <svg><use href="#plus"/></svg></span>
+        </button>
+      </div>
+    </section>
+    <section id="writing">
+      <div class="section-header">
+        <h2>Writing</h2>
+      </div>
+      <div class="articles">
+        <a class="article" href="https://dagali.medium.com/what-is-spatial-indexing-8b81fd14cc52" target="_blank" rel="noopener">
+          <svg class="diagram" viewBox="0 0 100 80" aria-hidden="true"><path d="M22 12h56v56H22zM50 12v56M22 40h56M50 26h28M64 12v28M64 33h14M71 26v14"/><circle class="orange" cx="61" cy="52" r="7"/></svg>
+          <div><h3 lang="en">What is Spatial Indexing?</h3></div>
+          <time class="mono" datetime="2023-04-02">2 Apr 2023</time>
+        </a>
+        <a class="article" href="https://dagali.medium.com/graph-theory-networkx-with-python-caae85110491" target="_blank" rel="noopener">
+          <svg class="diagram" viewBox="0 0 100 80" aria-hidden="true"><path d="M17 45 37 17 56 50 17 45 35 63 56 50 79 30 37 17 35 63M79 30 75 62 56 50"/><g fill="currentColor"><circle cx="17" cy="45" r="4"/><circle cx="37" cy="17" r="5"/><circle cx="35" cy="63" r="4"/><circle cx="79" cy="30" r="6"/><circle cx="75" cy="62" r="3"/></g><circle class="orange" cx="56" cy="50" r="8"/></svg>
+          <div><h3 lang="en">Graph Theory &amp; NetworkX with Python</h3></div>
+          <time class="mono" datetime="2023-03-25">25 Mar 2023</time>
+        </a>
+        <a class="article" href="https://medium.com/analytics-vidhya/introduction-to-geocoding-folium-python-mapping-c1d2e69c7564" target="_blank" rel="noopener">
+          <svg class="diagram" viewBox="0 0 100 80" aria-hidden="true"><path d="m18 24 21-8 22 8 21-8v40l-21 8-22-8-21 8zM39 16v40m22-32v40M18 44l21-8 22 8 21-8"/><path class="orange" d="M56 29q0 5-10 16-10-11-10-16a10 10 0 1 1 20 0"/><circle cx="46" cy="29" r="3" fill="#fff" stroke="none"/></svg>
+          <div><h3 lang="en">Introduction to Geocoding &amp; Folium &amp; Python Mapping</h3></div>
+          <time class="mono" datetime="2020-12-21">21 Dec 2020</time>
+        </a>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap">
+    <a class="brand" href="#home"><svg><use href="#mark"/></svg>Ali Dağ</a>
+    <div><button data-view="about">About</button><a href="https://www.linkedin.com/in/alidag/" target="_blank" rel="noopener">LinkedIn</a><a href="https://dagali.medium.com/" target="_blank" rel="noopener">Medium</a></div>
+    <div class="credits"><button data-view="credits">Map credits</button></div>
+  </div></footer>
+
+  <dialog aria-labelledby="dialog-title"><div class="dialog-page"></div></dialog>
+  <div class="toast" role="status"></div>
+</body>
+</html>
